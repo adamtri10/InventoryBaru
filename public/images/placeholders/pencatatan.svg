@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" viewBox="0 0 1000 650" role="img" aria-label="Pencatatan barang dan barcode">
+  <rect width="1000" height="650" fill="#eef7f3"/>
+  <rect x="90" y="90" width="330" height="430" rx="28" fill="#fff" stroke="#b9e4cd" stroke-width="4"/>
+  <rect x="135" y="150" width="240" height="28" rx="14" fill="#1f7a5c"/>
+  <rect x="135" y="220" width="190" height="18" rx="9" fill="#667085"/>
+  <rect x="135" y="270" width="230" height="18" rx="9" fill="#667085"/>
+  <rect x="135" y="320" width="160" height="18" rx="9" fill="#667085"/>
+  <rect x="530" y="125" width="300" height="220" rx="20" fill="#b9e4cd"/>
+  <rect x="565" y="170" width="25" height="120" fill="#172026"/>
+  <rect x="610" y="170" width="12" height="120" fill="#172026"/>
+  <rect x="645" y="170" width="36" height="120" fill="#172026"/>
+  <rect x="705" y="170" width="16" height="120" fill="#172026"/>
+  <rect x="750" y="170" width="42" height="120" fill="#172026"/>
+  <rect x="520" y="410" width="330" height="100" rx="20" fill="#1d5f99"/>
+  <path d="M570 460h225" stroke="#fff" stroke-width="16" stroke-linecap="round"/>
+  <text x="90" y="590" fill="#172026" font-family="Arial, sans-serif" font-size="42" font-weight="700">Pencatatan Barang</text>
+</svg>

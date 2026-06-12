@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" viewBox="0 0 1000 650" role="img" aria-label="Laporan inventory dan grafik">
+  <rect width="1000" height="650" fill="#f4f7fb"/>
+  <rect x="110" y="85" width="320" height="460" rx="24" fill="#fff" stroke="#c7e7f7" stroke-width="4"/>
+  <rect x="160" y="155" width="220" height="22" rx="11" fill="#1d5f99"/>
+  <rect x="160" y="220" width="170" height="18" rx="9" fill="#667085"/>
+  <rect x="160" y="270" width="210" height="18" rx="9" fill="#667085"/>
+  <rect x="160" y="320" width="150" height="18" rx="9" fill="#667085"/>
+  <rect x="520" y="150" width="70" height="310" rx="12" fill="#b9e4cd"/>
+  <rect x="625" y="230" width="70" height="230" rx="12" fill="#1f7a5c"/>
+  <rect x="730" y="100" width="70" height="360" rx="12" fill="#1d5f99"/>
+  <path d="M525 520h330" stroke="#172026" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="815" cy="205" r="70" fill="#f5d08b"/>
+  <path d="M815 135v70h70" fill="none" stroke="#172026" stroke-width="18"/>
+  <text x="110" y="600" fill="#172026" font-family="Arial, sans-serif" font-size="42" font-weight="700">Cetak Laporan</text>
+</svg>

@@ -1,0 +1,13 @@
+http:
+  routers:
+    inventory:
+      rule: (Host(`localhost`) || Host(`127.0.0.1`)) && PathPrefix(`/`)
+      entryPoints:
+        - web
+      service: inventory-app
+
+  services:
+    inventory-app:
+      loadBalancer:
+        servers:
+          - url: http://app:8000

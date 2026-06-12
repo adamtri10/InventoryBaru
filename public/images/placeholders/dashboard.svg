@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="700" viewBox="0 0 1400 700" role="img" aria-label="Hero dashboard inventory management">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12382d"/>
+      <stop offset=".55" stop-color="#1f7a5c"/>
+      <stop offset="1" stop-color="#1d5f99"/>
+    </linearGradient>
+  </defs>
+  <rect width="1400" height="700" fill="url(#g)"/>
+  <rect x="90" y="90" width="1220" height="520" rx="34" fill="#fff" opacity=".10"/>
+  <rect x="150" y="160" width="320" height="360" rx="24" fill="#fff" opacity=".82"/>
+  <rect x="525" y="160" width="710" height="150" rx="24" fill="#fff" opacity=".72"/>
+  <rect x="525" y="360" width="210" height="160" rx="24" fill="#b9e4cd"/>
+  <rect x="770" y="360" width="210" height="160" rx="24" fill="#c7e7f7"/>
+  <rect x="1015" y="360" width="220" height="160" rx="24" fill="#f5d08b"/>
+  <path d="M200 455h210v22H200zm0-62h165v22H200zm0-62h230v22H200z" fill="#1f7a5c"/>
+  <path d="M575 242h560v24H575zm0-48h450v24H575z" fill="#155d47"/>
+  <circle cx="630" cy="432" r="38" fill="#fff" opacity=".7"/>
+  <circle cx="875" cy="432" r="38" fill="#fff" opacity=".7"/>
+  <circle cx="1125" cy="432" r="38" fill="#fff" opacity=".7"/>
+  <text x="150" y="610" fill="#fff" font-family="Arial, sans-serif" font-size="54" font-weight="700">Inventory Management</text>
+</svg>
