@@ -13,7 +13,7 @@
             <div class="login-visual-copy">
                 <span class="eyebrow">{{ $isAdmin ? 'Admin Inventory' : 'Customer' }}</span>
                 <h1>{{ $isAdmin ? 'Kelola stok, laporan, dan transaksi gudang dalam satu sistem.' : 'Masuk cepat untuk melihat produk dan membuat pesanan.' }}</h1>
-                <p>{{ $isAdmin ? 'Admin dapat masuk dengan akun lokal atau Google OAuth yang terdaftar.' : 'Customer dapat masuk untuk melihat produk, mengelola keranjang, dan membuat pesanan.' }}</p>
+                <p>{{ $isAdmin ? 'Admin hanya dapat masuk melalui Google OAuth dengan akun super admin.' : 'Customer dapat masuk untuk melihat produk, mengelola keranjang, dan membuat pesanan.' }}</p>
             </div>
         </div>
 
@@ -21,7 +21,7 @@
             <div>
                 <span class="eyebrow">{{ $isAdmin ? 'Secure Access' : 'Email Access' }}</span>
                 <h1>{{ $isAdmin ? 'Login Admin' : 'Login Customer' }}</h1>
-                <p>{{ $isAdmin ? 'Gunakan email admin dan kata sandi, atau Google OAuth admin.' : 'Masuk dengan akun Google apa pun, atau gunakan email dan password customer.' }}</p>
+                <p>{{ $isAdmin ? 'Gunakan Google OAuth dengan akun super admin yang telah ditentukan.' : 'Masuk dengan akun Google apa pun, atau gunakan email dan password customer.' }}</p>
             </div>
 
             @if ($googleConfigured)
@@ -35,32 +35,26 @@
                 </div>
             @endif
 
-            @if ($isAdmin || $googleConfigured)
-                <div class="auth-divider"><span>{{ $isAdmin ? 'atau akun lokal' : 'atau email dan password' }}</span></div>
-            @endif
-
-            <form method="post" action="{{ $isAdmin ? route('admin.login.authenticate') : route('login.authenticate') }}">
-                @csrf
-                <label>Email
-                    <input type="email" name="email" value="{{ old('email') }}" autocomplete="email" required>
-                </label>
-                <label>Password
-                    <input type="password" name="password" autocomplete="current-password" required>
-                </label>
-                @if ($isAdmin)
-                    <label class="checkline">
-                        <input type="checkbox" name="remember" value="1">
-                        Ingat saya
-                    </label>
+            @if ($isAdmin)
+                <p class="muted">Hanya akun Google super admin yang dapat melanjutkan ke dashboard admin.</p>
+                <a class="button" href="{{ route('login') }}">Masuk sebagai Customer</a>
+            @else
+                @if ($googleConfigured)
+                    <div class="auth-divider"><span>atau email dan password</span></div>
                 @endif
-                <button class="button {{ $isAdmin ? '' : 'primary' }}" type="submit">{{ $isAdmin ? 'Login Admin' : 'Masuk Customer' }}</button>
-                @unless ($isAdmin)
+                <form method="post" action="{{ route('login.authenticate') }}">
+                    @csrf
+                    <label>Email
+                        <input type="email" name="email" value="{{ old('email') }}" autocomplete="email" required>
+                    </label>
+                    <label>Password
+                        <input type="password" name="password" autocomplete="current-password" required>
+                    </label>
+                    <button class="button primary" type="submit">Masuk Customer</button>
                     <a class="button" href="{{ route('register') }}">Daftar Customer</a>
-                @endunless
-                <a class="button" href="{{ $isAdmin ? route('login') : route('admin.login') }}">
-                    {{ $isAdmin ? 'Masuk sebagai Customer' : 'Login Admin' }}
-                </a>
-            </form>
+                    <a class="button" href="{{ route('admin.login') }}">Login Admin</a>
+                </form>
+            @endif
         </div>
     </section>
 @endsection

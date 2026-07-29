@@ -26,6 +26,12 @@ return [
             'prefix_indexes' => true,
             'search_path' => 'public',
             'sslmode' => $query['sslmode'] ?? env('DB_SSLMODE', 'require'),
+            // Neon pooled connections use PgBouncer transaction pooling. Server-side
+            // prepared statements can leave those connections in an aborted state
+            // after INSERT ... RETURNING, which Laravel uses for model creation.
+            'options' => [
+                PDO::ATTR_EMULATE_PREPARES => env('DB_EMULATE_PREPARES', true),
+            ],
         ],
     ],
     'migrations' => [

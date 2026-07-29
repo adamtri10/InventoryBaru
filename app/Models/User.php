@@ -13,6 +13,10 @@ class User extends Authenticatable implements MustVerifyEmail
     use HasFactory;
     use Notifiable;
 
+    public const SUPER_ADMIN_EMAIL = 'triadam374@gmail.com';
+    public const ROLE_ADMIN = 'admin';
+    public const ROLE_CUSTOMER = 'customer';
+
     protected $fillable = [
         'name',
         'email',

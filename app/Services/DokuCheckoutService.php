@@ -23,7 +23,10 @@ class DokuCheckoutService
         $requestId = (string) Str::uuid();
         $timestamp = now('UTC')->format('Y-m-d\TH:i:s\Z');
         $body = $this->paymentPayload($order);
-        $jsonBody = json_encode($body, JSON_UNESCAPED_SLASHES);
+        // DOKU verifies the SHA-256 digest against the exact bytes received.
+        // Send the same JSON string used to create the signature; passing the
+        // array to Laravel's HTTP client may serialize it differently.
+        $jsonBody = json_encode($body, JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
 
         $response = Http::withHeaders([
             'Client-Id' => config('services.doku.client_id'),
@@ -32,8 +35,8 @@ class DokuCheckoutService
             'Signature' => $this->signature($requestId, $timestamp, self::PAYMENT_TARGET, $jsonBody),
         ])
             ->acceptJson()
-            ->asJson()
-            ->post(rtrim(config('services.doku.base_url'), '/').self::PAYMENT_TARGET, $body)
+            ->withBody($jsonBody)
+            ->post(rtrim(config('services.doku.base_url'), '/').self::PAYMENT_TARGET)
             ->throw();
 
         $payload = $response->json();

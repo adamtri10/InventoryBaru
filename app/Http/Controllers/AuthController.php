@@ -96,24 +96,7 @@ class AuthController extends Controller
 
     public function adminAuthenticate(Request $request): RedirectResponse
     {
-        $credentials = $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required', 'string'],
-        ]);
-
-        $credentials['email'] = Str::lower($credentials['email']);
-
-        if (! Auth::attempt($credentials + ['role' => 'admin'], $request->boolean('remember'))) {
-            return back()
-                ->withErrors('Email atau password admin tidak sesuai.')
-                ->onlyInput('email');
-        }
-
-        $request->session()->regenerate();
-
-        $request->session()->forget('url.intended');
-
-        return redirect()->route('admin.dashboard')->with('status', 'Berhasil login sebagai admin.');
+        return back()->withErrors('Akses admin hanya tersedia melalui Google OAuth untuk akun super admin.');
     }
 
     public function redirectToGoogle(): RedirectResponse
@@ -148,7 +131,7 @@ class AuthController extends Controller
         $intendedRole = session()->pull('auth_intended_role', 'customer');
         $existing = User::query()->where('email', $email)->first();
 
-        if ($intendedRole === 'admin' && ! $this->isAllowedAdminEmail($email, $existing)) {
+        if ($intendedRole === 'admin' && ! $this->isAllowedAdminEmail($email)) {
             return redirect()->route('admin.login')
                 ->withErrors('Email Google ini tidak terdaftar sebagai admin.');
         }
@@ -200,20 +183,8 @@ class AuthController extends Controller
         return session('auth_intended_role') === 'admin' ? 'admin.login' : 'login';
     }
 
-    private function isAllowedAdminEmail(string $email, ?User $existing): bool
+    private function isAllowedAdminEmail(string $email): bool
     {
-        if ($existing?->role === 'admin') {
-            return true;
-        }
-
-        $emails = collect([
-            env('ADMIN_EMAIL', 'admin@inventory.local'),
-            ...explode(',', (string) env('ADMIN_OAUTH_EMAILS', '')),
-        ])
-            ->map(fn (string $value) => Str::lower(trim($value)))
-            ->filter()
-            ->all();
-
-        return in_array($email, $emails, true);
+        return Str::lower($email) === User::SUPER_ADMIN_EMAIL;
     }
 }

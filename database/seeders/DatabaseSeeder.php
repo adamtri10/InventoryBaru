@@ -5,25 +5,24 @@ namespace Database\Seeders;
 use App\Models\Item;
 use App\Models\User;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
         $admin = User::query()->firstOrCreate(
-            ['email' => env('ADMIN_EMAIL', 'admin@inventory.local')],
+            ['email' => User::SUPER_ADMIN_EMAIL],
             [
-                'name' => env('ADMIN_NAME', 'Admin Inventory'),
+                'name' => 'Super Admin',
                 'role' => 'admin',
-                'password' => Hash::make(env('ADMIN_PASSWORD', 'admin123')),
+                'password' => null,
                 'email_verified_at' => now(),
             ],
         );
 
         $admin->forceFill([
             'role' => 'admin',
-            'password' => Hash::make(env('ADMIN_PASSWORD', 'admin123')),
+            'password' => null,
             'email_verified_at' => $admin->email_verified_at ?: now(),
         ])->save();
 
