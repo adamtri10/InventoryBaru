@@ -17,6 +17,26 @@
 
     <section class="cards">
         <div class="card">
+            <span class="eyebrow">Admin</span>
+            <div class="metric">{{ $adminStats['total_barang'] }}</div>
+            <p>Total Barang</p>
+        </div>
+        <div class="card">
+            <span class="eyebrow">Admin</span>
+            <div class="metric">{{ $adminStats['total_customer'] }}</div>
+            <p>Total Customer</p>
+        </div>
+        <div class="card">
+            <span class="eyebrow">Admin</span>
+            <div class="metric">{{ $adminStats['total_order'] }}</div>
+            <p>Total Order</p>
+        </div>
+        <div class="card">
+            <span class="eyebrow">Admin</span>
+            <div class="metric">{{ $adminStats['order_pending'] }}</div>
+            <p>Order Pending</p>
+        </div>
+        <div class="card">
             <span class="eyebrow">Barang Masuk</span>
             <div class="metric">{{ $statusStats['barang_masuk_menunggu'] }}</div>
             <p>Menunggu</p>
@@ -39,6 +59,24 @@
     </section>
 
     <section class="feature-grid">
+        <x-feature-card
+            title="CRUD Barang"
+            description="Tambah, edit, hapus, cari, filter, dan kelola gambar produk."
+            :image="$images['pencatatan'] ?? null"
+            route="admin.barang.index"
+        />
+        <x-feature-card
+            title="Daftar Order"
+            description="Pantau transaksi customer, status pembayaran, dan detail item order."
+            :image="$images['laporan'] ?? null"
+            route="admin.orders.index"
+        />
+        <x-feature-card
+            title="Data Customer"
+            description="Lihat customer terdaftar beserta jumlah order dan total belanja."
+            :image="$images['dashboard'] ?? null"
+            route="admin.customers.index"
+        />
         <x-feature-card
             title="Pencatatan Barang"
             description="Kelola master barang, stok masuk, stok keluar, barcode, dan catatan mutasi harian."

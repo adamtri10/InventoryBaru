@@ -184,9 +184,23 @@
         .module-visual img { width: 100%; height: 100%; min-height: 240px; object-fit: cover; display: block; }
         .module-copy { display: grid; align-content: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: clamp(20px, 4vw, 34px); }
         .module-copy p { line-height: 1.65; }
+        .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 16px 0; }
+        .product-card { display: grid; gap: 12px; color: var(--ink); text-decoration: none; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+        .product-image { display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 7px; background: #eef4f3; }
+        .product-image img, .detail-image { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .product-placeholder { font-size: 52px; font-weight: 900; color: var(--green); }
+        .product-body { display: grid; gap: 6px; }
+        .product-title { font-size: 17px; font-weight: 900; }
+        .product-price { font-weight: 900; color: var(--green-2); }
+        .table-product { display: flex; gap: 10px; align-items: center; }
+        .thumb { width: 56px; height: 56px; object-fit: cover; border-radius: 7px; border: 1px solid var(--line); background: #eef4f3; }
+        .thumb-row { display: flex; align-items: center; gap: 10px; }
+        .detail-image { aspect-ratio: 4 / 3; border-radius: 8px; border: 1px solid var(--line); background: #eef4f3; }
+        .detail-image.empty { display: grid; place-items: center; color: var(--muted); font-weight: 800; }
+        .compact { margin: 0; gap: 6px; }
         @media (max-width: 860px) {
             .topbar, .grid, .login-shell, .module-intro { grid-template-columns: 1fr; display: grid; }
-            .cards, .row, .feature-grid { grid-template-columns: 1fr; }
+            .cards, .row, .feature-grid, .product-grid { grid-template-columns: 1fr; }
             .login-visual { min-height: 360px; }
             .hero-banner { min-height: 420px; }
             table { display: block; overflow-x: auto; }
@@ -202,16 +216,27 @@
             </div>
             <nav>
                 @auth
-                    <a class="{{ request()->routeIs('pencatatan.*') ? 'active' : '' }}" href="{{ route('pencatatan.index') }}">Pencatatan</a>
-                    <a class="{{ request()->routeIs('barang-masuk.*') ? 'active' : '' }}" href="{{ route('barang-masuk.index') }}">Barang Masuk</a>
-                    <a class="{{ request()->routeIs('barang-keluar.*') ? 'active' : '' }}" href="{{ route('barang-keluar.index') }}">Barang Keluar</a>
-                    <a class="{{ request()->routeIs('laporan.*') ? 'active' : '' }}" href="{{ route('laporan.index') }}">Cetak Laporan</a>
-                    <a class="{{ request()->routeIs('komunikasi.*') ? 'active' : '' }}" href="{{ route('komunikasi.index') }}">Notif & Komunikasi</a>
+                    @if (auth()->user()->role === 'admin')
+                        <a class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">Dashboard</a>
+                        <a class="{{ request()->routeIs('admin.barang.*') ? 'active' : '' }}" href="{{ route('admin.barang.index') }}">CRUD Barang</a>
+                        <a class="{{ request()->routeIs('admin.orders.*') ? 'active' : '' }}" href="{{ route('admin.orders.index') }}">Order</a>
+                        <a class="{{ request()->routeIs('admin.customers.*') ? 'active' : '' }}" href="{{ route('admin.customers.index') }}">Customer</a>
+                        <a class="{{ request()->routeIs('pencatatan.*') ? 'active' : '' }}" href="{{ route('pencatatan.index') }}">Pencatatan</a>
+                        <a class="{{ request()->routeIs('barang-masuk.*') ? 'active' : '' }}" href="{{ route('barang-masuk.index') }}">Barang Masuk</a>
+                        <a class="{{ request()->routeIs('barang-keluar.*') ? 'active' : '' }}" href="{{ route('barang-keluar.index') }}">Barang Keluar</a>
+                        <a class="{{ request()->routeIs('laporan.*') ? 'active' : '' }}" href="{{ route('laporan.index') }}">Cetak Laporan</a>
+                        <a class="{{ request()->routeIs('komunikasi.*') ? 'active' : '' }}" href="{{ route('komunikasi.index') }}">Notif & Komunikasi</a>
+                    @else
+                        <a class="{{ request()->routeIs('customer.home') ? 'active' : '' }}" href="{{ route('customer.home') }}">Home</a>
+                        <a class="{{ request()->routeIs('customer.products.*') ? 'active' : '' }}" href="{{ route('customer.products.index') }}">Daftar Produk</a>
+                        <a class="{{ request()->routeIs('customer.carts.*') ? 'active' : '' }}" href="{{ route('customer.carts.index') }}">Keranjang</a>
+                        <a class="{{ request()->routeIs('customer.orders.*') ? 'active' : '' }}" href="{{ route('customer.orders.index') }}">Riwayat Order</a>
+                    @endif
                 @endauth
             </nav>
             @auth
                 <div class="account">
-                    <span class="account-name">{{ auth()->user()->name }}</span>
+                    <span class="account-name">{{ auth()->user()->name }} / {{ ucfirst(auth()->user()->role) }}</span>
                     <form class="logout-form" method="post" action="{{ route('logout') }}">
                         @csrf
                         <button class="button" type="submit">Logout</button>

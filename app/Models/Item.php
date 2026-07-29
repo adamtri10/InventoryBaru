@@ -13,12 +13,27 @@ class Item extends Model
     protected $fillable = [
         'sku',
         'name',
+        'description',
         'category',
+        'price',
         'unit',
         'stock',
         'minimum_stock',
+        'weight',
+        'image',
+        'status',
         'location',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'price' => 'integer',
+            'stock' => 'integer',
+            'minimum_stock' => 'integer',
+            'weight' => 'integer',
+        ];
+    }
 
     public function movements(): HasMany
     {
@@ -38,6 +53,16 @@ class Item extends Model
     public function barangKeluar(): HasMany
     {
         return $this->hasMany(BarangKeluar::class);
+    }
+
+    public function carts(): HasMany
+    {
+        return $this->hasMany(Cart::class, 'product_id');
+    }
+
+    public function orderItems(): HasMany
+    {
+        return $this->hasMany(OrderItem::class, 'product_id');
     }
 
     public function isLowStock(): bool

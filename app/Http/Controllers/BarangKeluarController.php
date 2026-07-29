@@ -20,7 +20,7 @@ class BarangKeluarController extends Controller
         $status = $request->query('status');
 
         $barangKeluar = BarangKeluar::query()
-            ->with('item')
+            ->with(['item', 'order'])
             ->when(in_array($status, BarangKeluar::statuses(), true), fn ($query) => $query->where('status', $status))
             ->latest()
             ->paginate(12)
@@ -58,7 +58,7 @@ class BarangKeluarController extends Controller
     public function show(BarangKeluar $barangKeluar): View
     {
         return view('barang-keluar.show', [
-            'barangKeluar' => $barangKeluar->load(['item', 'activityLogs.user']),
+            'barangKeluar' => $barangKeluar->load(['item', 'order', 'activityLogs.user']),
             'statuses' => BarangKeluar::statuses(),
         ]);
     }

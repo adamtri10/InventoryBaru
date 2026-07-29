@@ -26,6 +26,8 @@ class BarangKeluar extends Model
         'status',
         'status_changed_at',
         'created_by',
+        'order_id',
+        'order_item_id',
     ];
 
     protected function casts(): array
@@ -48,6 +50,16 @@ class BarangKeluar extends Model
     public function item(): BelongsTo
     {
         return $this->belongsTo(Item::class);
+    }
+
+    public function order(): BelongsTo
+    {
+        return $this->belongsTo(Order::class);
+    }
+
+    public function orderItem(): BelongsTo
+    {
+        return $this->belongsTo(OrderItem::class);
     }
 
     public function activityLogs(): MorphMany

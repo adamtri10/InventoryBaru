@@ -37,6 +37,16 @@
                 <div class="detail-value">{{ $barangKeluar->requester ?: '-' }}</div>
             </div>
             <div class="detail-item">
+                <div class="detail-label">Order</div>
+                <div class="detail-value">
+                    @if ($barangKeluar->order)
+                        <a href="{{ route('admin.orders.show', $barangKeluar->order) }}">{{ $barangKeluar->order->invoice_number }}</a>
+                    @else
+                        -
+                    @endif
+                </div>
+            </div>
+            <div class="detail-item">
                 <div class="detail-label">Dibuat Oleh</div>
                 <div class="detail-value">{{ $barangKeluar->created_by ?: '-' }}</div>
             </div>

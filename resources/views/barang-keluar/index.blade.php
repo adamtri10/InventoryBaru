@@ -83,7 +83,12 @@
                             <span class="muted">{{ $row->item->sku }} / stok {{ $row->item->stock }} {{ $row->item->unit }}</span>
                         </td>
                         <td>{{ $row->quantity }} {{ $row->item->unit }}</td>
-                        <td>{{ $row->requester ?: '-' }}</td>
+                        <td>
+                            {{ $row->requester ?: '-' }}
+                            @if ($row->order)
+                                <br><span class="muted">{{ $row->order->invoice_number }}</span>
+                            @endif
+                        </td>
                         <td><span class="badge {{ $badge[$row->status] ?? 'bg-primary' }}">{{ $row->status }}</span></td>
                         <td>{{ $row->status_changed_at?->format('d/m/Y H:i') ?: '-' }}</td>
                         <td>
